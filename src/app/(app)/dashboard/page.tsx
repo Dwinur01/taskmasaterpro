@@ -4,10 +4,7 @@ import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import PomodoroTimer from "@/components/dashboard/pomodoro-timer";
 
-import tasks from "@/data/tasks.json";
-import projects from "@/data/projects.json";
-import users from "@/data/users.json";
-import comments from "@/data/comments.json";
+import { getTasks, getProjects, getUsers, getComments } from "@/lib/data";
 
 import { Task } from "@/lib/types";
 import { format, formatDistanceToNow, isToday, isFuture } from "date-fns";
@@ -18,7 +15,14 @@ import { ArrowRight, MessageSquare } from "lucide-react";
 // Mock current user ID
 const CURRENT_USER_ID = 1;
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const [tasks, projects, users, comments] = await Promise.all([
+    getTasks(),
+    getProjects(),
+    getUsers(),
+    getComments(),
+  ]);
+
   const userTasks = tasks.filter(t => t.assigneeId === CURRENT_USER_ID) as Task[];
   const todaysFocusTasks = userTasks.filter(t => isToday(new Date(t.dueDate)) && t.status !== 'Done');
   const upcomingTasks = userTasks.filter(t => isFuture(new Date(t.dueDate)) && t.status !== 'Done').slice(0, 5);
