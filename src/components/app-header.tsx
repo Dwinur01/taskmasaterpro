@@ -9,6 +9,7 @@ import type { User } from '@/lib/types';
 import Link from 'next/link';
 import { useSidebar } from './ui/sidebar';
 import { useRouter } from 'next/navigation';
+import { deleteCookie } from 'cookies-next';
 
 export default function AppHeader({ user }: { user: User }) {
   const { toggleSidebar } = useSidebar();
@@ -16,6 +17,7 @@ export default function AppHeader({ user }: { user: User }) {
 
   const handleLogout = () => {
     document.cookie = "auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    document.cookie = "currentUserId=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     router.push('/login');
   }
 

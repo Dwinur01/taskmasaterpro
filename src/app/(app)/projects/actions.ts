@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import fs from 'fs/promises';
 import path from 'path';
 import { Project } from '@/lib/types';
+import { cookies } from 'next/headers';
 
 const dataFilePath = path.join(process.cwd(), 'src', 'data', 'projects.json');
 
@@ -22,6 +23,9 @@ async function writeProjects(projects: Project[]): Promise<void> {
 
 export async function addProject(newProjectData: Partial<Project>) {
     try {
+        const userIdCookie = cookies().get('currentUserId');
+        const currentUserId = userIdCookie ? parseInt(userIdCookie.value) : 1;
+
         const projects = await readProjects();
         const newId = projects.length > 0 ? Math.max(...projects.map(p => p.id)) + 1 : 1;
 
@@ -30,9 +34,9 @@ export async function addProject(newProjectData: Partial<Project>) {
             name: newProjectData.name || 'Untitled Project',
             description: newProjectData.description || '',
             status: 'Active',
-            ownerId: 1, // Mock current user
-            members: [1], // Mock current user as member
-            dueDate: new Date(new Date().setMonth(new Date().getMonth() + 3)).toISOString(), // Due in 3 months
+            ownerId: currentUserId,
+            members: [currentUserId],
+            dueDate: new Date(new Date().setMonth(new Date().getMonth() + 3)).toISOString(),
             imageUrl: `https://picsum.photos/seed/proj${newId}/600/400`,
         };
 

@@ -11,9 +11,8 @@ import { format, formatDistanceToNow, isToday, isFuture } from "date-fns";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare } from "lucide-react";
+import { cookies } from "next/headers";
 
-// Mock current user ID
-const CURRENT_USER_ID = 1;
 
 export default async function DashboardPage() {
   const [tasks, projects, users, comments] = await Promise.all([
@@ -23,7 +22,10 @@ export default async function DashboardPage() {
     getComments(),
   ]);
 
-  const userTasks = tasks.filter(t => t.assigneeId === CURRENT_USER_ID) as Task[];
+  const userIdCookie = cookies().get('currentUserId');
+  const currentUserId = userIdCookie ? parseInt(userIdCookie.value) : 1;
+
+  const userTasks = tasks.filter(t => t.assigneeId === currentUserId) as Task[];
   const todaysFocusTasks = userTasks.filter(t => isToday(new Date(t.dueDate)) && t.status !== 'Done');
   const upcomingTasks = userTasks.filter(t => isFuture(new Date(t.dueDate)) && t.status !== 'Done').slice(0, 5);
 

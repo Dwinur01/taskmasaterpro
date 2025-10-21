@@ -5,6 +5,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { User } from '@/lib/types';
 import { cookies } from 'next/headers';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const dataFilePath = path.join(process.cwd(), 'src', 'data', 'users.json');
 
@@ -25,12 +26,13 @@ export async function registerUser(newUserData: Pick<User, 'name' | 'email'>) {
     try {
         const users = await readUsers();
         
-        // Check if user already exists
         if (users.some(user => user.email === newUserData.email)) {
             return { error: 'An account with this email already exists.' };
         }
 
         const newId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+
+        const avatarPlaceholder = PlaceHolderImages.find(img => img.id.startsWith('user-avatar'));
 
         const newUser: User = {
             id: newId,
@@ -38,14 +40,14 @@ export async function registerUser(newUserData: Pick<User, 'name' | 'email'>) {
             email: newUserData.email,
             jobTitle: 'New User',
             organization: 'Innovate Inc.',
-            avatarUrl: `https://picsum.photos/seed/avatar${newId}/40/40`,
+            avatarUrl: avatarPlaceholder ? avatarPlaceholder.imageUrl : `https://picsum.photos/seed/avatar${newId}/40/40`,
         };
 
         users.push(newUser);
         await writeUsers(users);
 
-        // Set auth cookie
         cookies().set('auth', 'true', { path: '/', maxAge: 3600 });
+        cookies().set('currentUserId', newId.toString(), { path: '/', maxAge: 3600 });
         
         revalidatePath('/');
 
