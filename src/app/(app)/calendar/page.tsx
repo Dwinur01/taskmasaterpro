@@ -3,19 +3,31 @@
 import PageHeader from "@/components/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
-import { useState } from "react";
-import tasksData from "@/data/tasks.json";
+import { useState, useEffect } from "react";
 import { isSameDay, format } from 'date-fns';
 import { Badge } from "@/components/ui/badge";
+import { Task } from "@/lib/types";
+import { getTasks } from "@/lib/data";
+
 
 export default function CalendarPage() {
     const [date, setDate] = useState<Date | undefined>(new Date());
+    const [tasks, setTasks] = useState<Task[]>([]);
+
+    useEffect(() => {
+        async function fetchTasks() {
+            const tasksData = await getTasks();
+            setTasks(tasksData);
+        }
+        fetchTasks();
+    }, []);
+
 
     const tasksOnSelectedDate = date 
-        ? tasksData.filter(task => isSameDay(new Date(task.dueDate), date))
+        ? tasks.filter(task => isSameDay(new Date(task.dueDate), date))
         : [];
 
-    const taskDates = tasksData.map(task => new Date(task.dueDate));
+    const taskDates = tasks.map(task => new Date(task.dueDate));
 
     const getPriorityBadgeVariant = (priority: string) => {
         switch (priority) {

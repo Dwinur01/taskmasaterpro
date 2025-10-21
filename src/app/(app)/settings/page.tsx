@@ -6,11 +6,16 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
+import { getUsers } from "@/lib/data";
+import { cookies } from "next/headers";
 
-import users from "@/data/users.json";
-const currentUser = users.find(u => u.id === 1);
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+    const users = await getUsers();
+    const userIdCookie = cookies().get('currentUserId');
+    const currentUserId = userIdCookie ? parseInt(userIdCookie.value) : 1;
+    const currentUser = users.find(u => u.id === currentUserId) || users.find(u => u.id === 1);
+
     if (!currentUser) return null;
 
     return (

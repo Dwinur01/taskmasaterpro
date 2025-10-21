@@ -3,12 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
-import comments from "@/data/comments.json";
-import users from "@/data/users.json";
-import tasks from "@/data/tasks.json";
+import { getComments, getUsers, getTasks } from "@/lib/data";
 import { formatDistanceToNow } from 'date-fns';
 
-export default function InboxPage() {
+export default async function InboxPage() {
+    const [comments, users, tasks] = await Promise.all([getComments(), getUsers(), getTasks()]);
+    
     const activities = comments.map(comment => {
         const user = users.find(u => u.id === comment.userId);
         const task = tasks.find(t => t.id === comment.taskId);

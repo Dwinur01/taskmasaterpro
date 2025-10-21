@@ -9,10 +9,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { getTags } from "@/lib/data";
 
-import tagsData from "@/data/tags.json";
-
-export default function TagsPage() {
+export default async function TagsPage() {
+    const tagsData = await getTags();
     return (
         <div>
             <PageHeader title="Tags" description="Create and manage tags to organize your tasks.">

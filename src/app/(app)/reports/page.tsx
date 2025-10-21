@@ -4,26 +4,39 @@ import PageHeader from "@/components/page-header";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Bar, BarChart, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
-
-import tasksData from "@/data/tasks.json";
-import projectsData from "@/data/projects.json";
-
-// Process data for charts
-const taskCompletionData = [
-  { month: "May", completed: 12 },
-  { month: "Jun", completed: 19 },
-  { month: "Jul", completed: 25 },
-  { month: "Aug", completed: tasksData.filter(t => t.status === 'Done').length },
-];
-
-const projectStatusData = [
-  { name: 'Active', value: projectsData.filter(p => p.status === 'Active').length, fill: 'hsl(var(--primary))' },
-  { name: 'On Hold', value: projectsData.filter(p => p.status === 'On Hold').length, fill: 'hsl(var(--muted-foreground))' },
-  { name: 'Completed', value: projectsData.filter(p => p.status === 'Completed').length, fill: 'hsl(var(--accent))' },
-];
+import { useEffect, useState } from "react";
+import { getTasks, getProjects } from "@/lib/data";
+import { Task, Project } from "@/lib/types";
 
 
 export default function ReportsPage() {
+    const [tasks, setTasks] = useState<Task[]>([]);
+    const [projects, setProjects] = useState<Project[]>([]);
+
+     useEffect(() => {
+        async function fetchData() {
+            const tasksData = await getTasks();
+            const projectsData = await getProjects();
+            setTasks(tasksData);
+            setProjects(projectsData);
+        }
+        fetchData();
+    }, []);
+
+    const taskCompletionData = [
+        { month: "May", completed: 12 },
+        { month: "Jun", completed: 19 },
+        { month: "Jul", completed: 25 },
+        { month: "Aug", completed: tasks.filter(t => t.status === 'Done').length },
+    ];
+
+    const projectStatusData = [
+        { name: 'Active', value: projects.filter(p => p.status === 'Active').length, fill: 'hsl(var(--primary))' },
+        { name: 'On Hold', value: projects.filter(p => p.status === 'On Hold').length, fill: 'hsl(var(--muted-foreground))' },
+        { name: 'Completed', value: projects.filter(p => p.status === 'Completed').length, fill: 'hsl(var(--accent))' },
+    ];
+
+
     const chartConfig = {
         completed: {
           label: "Completed",
