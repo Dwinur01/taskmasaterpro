@@ -1,21 +1,52 @@
 'use client';
 
+import React, { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import { registerUser } from './actions';
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { toast } = useToast();
+  const [isPending, startTransition] = useTransition();
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleRegister = (event: React.FormEvent) => {
     event.preventDefault();
-    // In a real app, you'd handle registration here.
-    // For this demo, we'll just redirect to the dashboard.
-    document.cookie = "auth=true; path=/; max-age=3600"; // Mock auth cookie
-    router.push('/dashboard');
+    if (!name || !email || !password) {
+      toast({
+        variant: "destructive",
+        title: "Validation Error",
+        description: "Please fill in all fields.",
+      });
+      return;
+    }
+
+    startTransition(async () => {
+      const result = await registerUser({ name, email });
+      if (result.error) {
+        toast({
+          variant: "destructive",
+          title: "Registration Failed",
+          description: result.error,
+        });
+      } else {
+        toast({
+          title: "Registration Successful",
+          description: "Welcome! Redirecting you to the dashboard...",
+        });
+        router.push('/dashboard');
+        router.refresh(); // To ensure layout re-renders with new cookie
+      }
+    });
   };
 
   return (
@@ -29,19 +60,19 @@ export default function RegisterPage() {
           <div className="grid w-full items-center gap-4">
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="name">Name</Label>
-              <Input id="name" placeholder="Your Name" required />
+              <Input id="name" placeholder="Your Name" required value={name} onChange={e => setName(e.target.value)} />
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required />
+              <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={e => setEmail(e.target.value)} />
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" required />
+              <Input id="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} />
             </div>
           </div>
-          <Button type="submit" className="w-full mt-6">
-            Sign Up
+          <Button type="submit" className="w-full mt-6" disabled={isPending}>
+            {isPending ? 'Signing Up...' : 'Sign Up'}
           </Button>
         </form>
          <div className="relative my-6">
