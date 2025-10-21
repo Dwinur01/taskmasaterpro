@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -48,7 +49,7 @@ export default function AppSidebar() {
             <SidebarMenu>
             {navItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
-                <Link href={item.href} legacyBehavior passHref>
+                <Link href={item.href}>
                     <SidebarMenuButton
                     isActive={pathname === item.href}
                     tooltip={item.label}
@@ -66,7 +67,7 @@ export default function AppSidebar() {
             <SidebarMenu>
                 {bottomNavItems.map((item) => (
                     <SidebarMenuItem key={item.href}>
-                    <Link href={item.href} legacyBehavior passHref>
+                    <Link href={item.href}>
                         <SidebarMenuButton
                         isActive={pathname === item.href}
                         tooltip={item.label}
