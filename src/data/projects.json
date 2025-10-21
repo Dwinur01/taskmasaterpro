@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": 1,
+    "name": "Website Redesign",
+    "description": "Complete overhaul of the main company website to improve user experience and refresh the brand identity.",
+    "status": "Active",
+    "ownerId": 1,
+    "members": [1, 2, 3],
+    "dueDate": "2024-10-15T23:59:59Z",
+    "imageUrl": "https://picsum.photos/seed/proj1/600/400"
+  },
+  {
+    "id": 2,
+    "name": "Mobile App V2 Launch",
+    "description": "Develop and launch version 2 of our flagship mobile application with new features and a redesigned interface.",
+    "status": "Active",
+    "ownerId": 1,
+    "members": [1, 2, 3, 4],
+    "dueDate": "2024-11-30T23:59:59Z",
+    "imageUrl": "https://picsum.photos/seed/proj2/600/400"
+  },
+  {
+    "id": 3,
+    "name": "Q3 Marketing Campaign",
+    "description": "Plan and execute the marketing campaign for the third quarter, focusing on social media and content marketing.",
+    "status": "Completed",
+    "ownerId": 4,
+    "members": [4],
+    "dueDate": "2024-09-30T23:59:59Z",
+    "imageUrl": "https://picsum.photos/seed/proj3/600/400"
+  },
+  {
+    "id": 4,
+    "name": "API Infrastructure Update",
+    "description": "Migrate the backend API services to a new, more scalable infrastructure to handle increased traffic.",
+    "status": "On Hold",
+    "ownerId": 2,
+    "members": [2],
+    "dueDate": "2025-01-20T23:59:59Z",
+    "imageUrl": "https://picsum.photos/seed/proj4/600/400"
+  }
+]

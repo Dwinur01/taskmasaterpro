@@ -1,0 +1,35 @@
+
+[
+  {
+    "id": 1,
+    "name": "Sarah Johnson",
+    "email": "sarah.j@example.com",
+    "jobTitle": "Product Manager",
+    "organization": "Innovate Inc.",
+    "avatarUrl": "https://picsum.photos/seed/avatar1/40/40"
+  },
+  {
+    "id": 2,
+    "name": "Mike Chen",
+    "email": "mike.c@example.com",
+    "jobTitle": "Lead Developer",
+    "organization": "Innovate Inc.",
+    "avatarUrl": "https://picsum.photos/seed/avatar2/40/40"
+  },
+  {
+    "id": 3,
+    "name": "David Lee",
+    "email": "david.l@example.com",
+    "jobTitle": "UI/UX Designer",
+    "organization": "Innovate Inc.",
+    "avatarUrl": "https://picsum.photos/seed/avatar3/40/40"
+  },
+  {
+    "id": 4,
+    "name": "Emily Rodriguez",
+    "email": "emily.r@example.com",
+    "jobTitle": "Marketing Lead",
+    "organization": "Innovate Inc.",
+    "avatarUrl": "https://picsum.photos/seed/avatar4/40/40"
+  }
+]

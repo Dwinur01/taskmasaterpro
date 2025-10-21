@@ -1,0 +1,91 @@
+
+[
+  {
+    "id": 1,
+    "title": "Design new homepage mockups",
+    "description": "Create high-fidelity mockups in Figma for the new homepage layout. Focus on a clean, modern aesthetic.",
+    "projectId": 1,
+    "assigneeId": 3,
+    "dueDate": "2024-08-30T23:59:59Z",
+    "priority": "High",
+    "status": "In Progress",
+    "tags": [1, 3]
+  },
+  {
+    "id": 2,
+    "title": "Develop homepage UI components",
+    "description": "Build the React components for the new homepage based on the approved Figma designs.",
+    "projectId": 1,
+    "assigneeId": 2,
+    "dueDate": "2024-09-15T23:59:59Z",
+    "priority": "High",
+    "status": "To Do",
+    "tags": [1]
+  },
+  {
+    "id": 3,
+    "title": "Setup user authentication flow V2",
+    "description": "Implement the new authentication logic for the mobile app, including social login.",
+    "projectId": 2,
+    "assigneeId": 2,
+    "dueDate": "2024-09-10T23:59:59Z",
+    "priority": "Medium",
+    "status": "In Review",
+    "tags": [1]
+  },
+  {
+    "id": 4,
+    "title": "Plan social media content calendar",
+    "description": "Outline the content strategy and schedule for all social media platforms for the next month.",
+    "projectId": 3,
+    "assigneeId": 4,
+    "dueDate": "2024-08-25T23:59:59Z",
+    "priority": "Medium",
+    "status": "Done",
+    "tags": [2]
+  },
+  {
+    "id": 5,
+    "title": "Research new cloud providers",
+    "description": "Evaluate AWS, Google Cloud, and Azure for the API infrastructure migration.",
+    "projectId": 4,
+    "assigneeId": 2,
+    "dueDate": "2024-12-01T23:59:59Z",
+    "priority": "Low",
+    "status": "Backlog",
+    "tags": [4]
+  },
+  {
+    "id": 6,
+    "title": "Wireframe new settings screen",
+    "description": "Create low-fidelity wireframes for the user settings page in the mobile app.",
+    "projectId": 2,
+    "assigneeId": 3,
+    "dueDate": "2024-09-05T23:59:59Z",
+    "priority": "Medium",
+    "status": "In Progress",
+    "tags": [3]
+  },
+  {
+    "id": 7,
+    "title": "Write copy for new 'Features' page",
+    "description": "Draft compelling marketing copy for the new features page on the redesigned website.",
+    "projectId": 1,
+    "assigneeId": 4,
+    "dueDate": "2024-09-20T23:59:59Z",
+    "priority": "Medium",
+    "status": "To Do",
+    "tags": [2]
+  },
+  {
+    "id": 8,
+    "title": "Fix login button bug on iOS",
+    "description": "The login button is not responsive on older iOS versions. Investigate and patch.",
+    "projectId": 2,
+    "assigneeId": 2,
+    "dueDate": "2024-08-28T23:59:59Z",
+    "priority": "High",
+    "status": "Done",
+    "tags": [1, 5]
+  }
+]

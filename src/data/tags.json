@@ -1,0 +1,33 @@
+
+[
+  {
+    "id": 1,
+    "name": "Engineering",
+    "color": "#3B82F6",
+    "ownerId": 1
+  },
+  {
+    "id": 2,
+    "name": "Marketing",
+    "color": "#10B981",
+    "ownerId": 1
+  },
+  {
+    "id": 3,
+    "name": "Design",
+    "color": "#8B5CF6",
+    "ownerId": 1
+  },
+  {
+    "id": 4,
+    "name": "Research",
+    "color": "#F97316",
+    "ownerId": 1
+  },
+  {
+    "id": 5,
+    "name": "Bug",
+    "color": "#EF4444",
+    "ownerId": 1
+  }
+]

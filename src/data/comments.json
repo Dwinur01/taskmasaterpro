@@ -1,0 +1,31 @@
+
+[
+  {
+    "id": 1,
+    "content": "The mockups look great! Let's proceed with this direction. Can you add a version for mobile view?",
+    "userId": 1,
+    "taskId": 1,
+    "timestamp": "2024-08-22T14:30:00Z"
+  },
+  {
+    "id": 2,
+    "content": "Sure thing, I'll have the mobile mockups ready by end of day.",
+    "userId": 3,
+    "taskId": 1,
+    "timestamp": "2024-08-22T14:35:00Z"
+  },
+  {
+    "id": 3,
+    "content": "@Mike Chen can you review my PR for the auth flow? It's ready for another pair of eyes.",
+    "userId": 2,
+    "taskId": 3,
+    "timestamp": "2024-08-21T10:00:00Z"
+  },
+  {
+    "id": 4,
+    "content": "The fix for the iOS bug is now deployed. We should monitor for any regressions.",
+    "userId": 2,
+    "taskId": 8,
+    "timestamp": "2024-08-20T17:00:00Z"
+  }
+]
