@@ -12,7 +12,7 @@ type ProjectCardProps = {
     project: Project;
     taskCount: number;
     completedTaskCount: number;
-    members: (User | undefined)[];
+    members: User[];
 };
 
 export default function ProjectCard({ project, taskCount, completedTaskCount, members }: ProjectCardProps) {
@@ -31,7 +31,7 @@ export default function ProjectCard({ project, taskCount, completedTaskCount, me
         <Card className="flex flex-col">
             {project.imageUrl && (
                 <div className="relative aspect-video w-full">
-                    <Image src={project.imageUrl} alt={project.name} layout="fill" className="rounded-t-lg object-cover" />
+                    <Image src={project.imageUrl} alt={project.name} fill className="rounded-t-lg object-cover" />
                 </div>
             )}
             <CardHeader>
