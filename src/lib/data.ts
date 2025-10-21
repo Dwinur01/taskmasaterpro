@@ -1,4 +1,4 @@
-import 'server-only';
+
 import fs from 'fs/promises';
 import path from 'path';
 import { Project, Task, User, Tag, Comment } from './types';
