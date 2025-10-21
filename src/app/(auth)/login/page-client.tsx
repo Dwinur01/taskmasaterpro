@@ -11,10 +11,12 @@ import { useState } from 'react';
 import { User } from '@/lib/types';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPageClient({ users }: { users: User[] }) {
   const router = useRouter();
   const [selectedUserId, setSelectedUserId] = useState<string>(users.length > 0 ? users[0].id.toString() : '');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = (event: React.FormEvent) => {
     event.preventDefault();
@@ -76,7 +78,18 @@ export default function LoginPageClient({ users }: { users: User[] }) {
                   </Button>
                 </Link>
               </div>
-              <Input id="password" type="password" required defaultValue="password123" />
+              <div className="relative">
+                <Input id="password" type={showPassword ? 'text' : 'password'} required defaultValue="password123" className="pr-10" />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute inset-y-0 right-0 h-full w-10 text-muted-foreground"
+                  onClick={() => setShowPassword(prev => !prev)}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </Button>
+              </div>
             </div>
           </div>
           <Button type="submit" className="w-full mt-6" disabled={!selectedUserId}>
